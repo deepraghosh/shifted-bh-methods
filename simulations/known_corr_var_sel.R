@@ -542,7 +542,7 @@ for(no in 1:length(d_size)){ # no=4
     w1 <- 1 / (diag(S) * diag(invS))
     
     ## smallest eigenvalue only
-    lmin <- min(eigen(invS, symmetric = TRUE, only.values = TRUE)$values)
+    lmin <- min(eigen(cov2cor(invS), symmetric = TRUE, only.values = TRUE)$values)
     
     # ## OLS without lm()
     # S_norm <- crossprod(X_norm)
@@ -950,7 +950,7 @@ for(no in 1:length(K)){ #h=1
     w1 <- 1 / (diag(S) * diag(invS))
     
     ## smallest eigenvalue only
-    lmin <- min(eigen(invS, symmetric = TRUE, only.values = TRUE)$values)
+    lmin <- min(eigen(cov2cor(invS), symmetric = TRUE, only.values = TRUE)$values)
     
     # ## OLS without lm()
     # S_norm <- crossprod(X_norm)
