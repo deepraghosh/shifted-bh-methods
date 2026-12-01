@@ -78,7 +78,7 @@ Let R be the correlation matrix of the Gaussian vector or of the regression coef
 
 Internally, M1–M6 are numbered SBH3–SBH8. The dbh comparators use dBH_mvgauss in Setting 1 and dBH_lm in Setting 2, with gamma = 1 for dBH and gamma = NULL for dBY.
 
-The correlation-scale SBH2 shift is the smallest eigenvalue of R, as used in Setting 1. The regression script retains its implementation-specific SBH2 comparator, which takes the smallest eigenvalue of the inverse raw, unnormalized Gram matrix. For a regression design Z, the correlation-scale eigenvalue would instead come from cov2cor(solve(crossprod(Z))). The six M1–M6 choices already use correlation-scale conditional variances.
+SBH2 uses the smallest eigenvalue of the test-statistic correlation matrix. The six M1–M6 choices use correlation-scale conditional variances.
 
 Setting 3: unknown correlation and known unit variances
 
