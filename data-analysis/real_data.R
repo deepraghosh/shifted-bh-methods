@@ -301,7 +301,7 @@ analyze_drug <- function(drug, input, tsm_positions, alpha) {
 
   # Archive convention for the real-data SBH2 comparison.
   # This raw-design inverse Gram is not a correlation matrix.
-  tau_sbh2 <- min(eigen(inverse_gram, symmetric = TRUE, only.values = TRUE)$values)
+  tau_sbh2 <- min(eigen(cov2cor(inverse_gram), symmetric = TRUE, only.values = TRUE)$values)
   common_shifts <- c(
     SBH2 = tau_sbh2, M1 = min(wi), M2 = max(wi), M3 = median(wi),
     M4 = mean(wi), M5 = exp(mean(log(wi))), M6 = 1 / mean(1 / wi)
